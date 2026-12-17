@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0d192b"/><stop offset="1" stop-color="#1b3b5d"/></linearGradient><clipPath id="circle"><circle cx="256" cy="256" r="205"/></clipPath></defs>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/>
+<circle cx="256" cy="256" r="218" fill="none" stroke="#e5a33b" stroke-width="12"/>
+<g clip-path="url(#circle)"><image href="./bashar-profile.jpg" x="51" y="51" width="410" height="410" preserveAspectRatio="xMidYMid slice"/></g>
+<circle cx="256" cy="256" r="205" fill="none" stroke="#fff" stroke-width="13"/>
+<path d="M355 420h76" stroke="#e5a33b" stroke-width="14" stroke-linecap="round"/>
+</svg>
