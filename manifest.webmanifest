@@ -1,0 +1,21 @@
+{
+  "name": "Bashar Abdo",
+  "short_name": "Bashar Abdo",
+  "description": "الموقع الشخصي الرسمي لبشار عبدو",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101f35",
+  "theme_color": "#101f35",
+  "icons": [
+    {
+      "src": "./app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
