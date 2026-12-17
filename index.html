@@ -1300,6 +1300,15 @@ header .nav>.site-live-clock{margin-inline-start:auto;margin-right:0;margin-left
 }
 @media(prefers-reduced-motion:reduce){#posts .post-card,#posts .feed-category{transition:none}}
 </style>
+
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./app-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./app-icon.svg">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bashar Abdo">
+<meta name="application-name" content="Bashar Abdo">
+
 </head>
 <body>
 <header><div class="wrap nav">
@@ -3302,4 +3311,41 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape')closeEngagem
  if(seek)seek.addEventListener('input',()=>{clearTimers();stopAtBlack();});
 })();
 </script>
+
+<style>
+#pwa-install-button{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:8000;display:none;align-items:center;gap:9px;padding:11px 16px;border:1px solid #f0c978;border-radius:999px;background:linear-gradient(135deg,#e5a33b,#f2c66d);color:#142338;font:700 14px Tahoma,Arial,sans-serif;box-shadow:0 8px 24px #101f3540;cursor:pointer}
+#pwa-install-button svg{width:19px;height:19px;flex:0 0 19px}
+@media(max-width:420px){#pwa-install-button{left:10px;bottom:calc(10px + env(safe-area-inset-bottom));font-size:12px;padding:10px 13px}}
+</style>
+<button id="pwa-install-button" type="button" aria-label="تثبيت تطبيق Bashar Abdo">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M5 17v3h14v-3"/></svg>
+<span>تثبيت التطبيق</span>
+</button>
+<script>
+(()=> {
+ let deferredPrompt=null;
+ const button=document.getElementById('pwa-install-button');
+ if(!button)return;
+ window.addEventListener('beforeinstallprompt',event=>{
+  event.preventDefault();
+  deferredPrompt=event;
+  button.style.display='inline-flex';
+ });
+ button.addEventListener('click',async()=>{
+  if(!deferredPrompt)return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt=null;
+  button.style.display='none';
+ });
+ window.addEventListener('appinstalled',()=>{
+  button.style.display='none';
+  deferredPrompt=null;
+ });
+ if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+ }
+})();
+</script>
+
 </body></html>
